@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineDev do Samuel</title>
+    
+    <style>
+        /* CSS - O Visual do Cinema */
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid #e50914;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: #ffca28;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 40px;
+            gap: 30px;
+            flex-grow: 1;
+        }
+
+        .movie-card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            width: 220px;
+            text-align: center;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffca28;
+            box-shadow: 0 10px 25px rgba(255, 202, 40, 0.2);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .movie-card h3 {
+            padding: 10px;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        /* Seção de Contato */
+        .contact-section {
+            background-color: #1a1a1a;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #2b2b2b;
+            color: white;
+        }
+
+        button {
+            background-color: #e50914;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #ff1a25;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #000;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎬 Cine Samuel</h1>
+        <nav>
+            <a href="#filmes">Meus Filmes</a>
+            <a href="#contato">Fale Comigo</a>
+        </nav>
+    </header>
+
+    <main class="container" id="filmes">
+        <div class="movie-card">
+            <img src="https://br.web.img3.acsta.net/medias/nmedia/18/87/29/33/19874052.jpg" alt="Gente Grande">
+            <h3>Gente Grande</h3>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://m.media-amazon.com/images/I/81+Nf2748SL._AC_UF1000,1000_QL80_.jpg" alt="Scott Pilgrim">
+            <h3>Scott Pilgrim Contra o Mundo</h3>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://m.media-amazon.com/images/I/51M6S7H5DML._AC_UF894,1000_QL80_.jpg" alt="Ong Bak">
+            <h3>Ong Bak</h3>
+        </div>
+    </main>
+
+    <section class="contact-section" id="contato">
+        <h2>✉️ Contato</h2>
+        <form id="meuForm">
+            <input type="text" id="nome" placeholder="Seu nome" required>
+            <input type="email" id="email" placeholder="Seu e-mail" required>
+            <textarea id="mensagem" placeholder="Sua mensagem" rows="4" required></textarea>
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Criado por Samuel - Desafio Web 2026</p>
+    </footer>
+
+    <script>
+        // JavaScript - A Mágica
+        document.getElementById('meuForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            alert('Valeu, ' + nome + '! Mensagem enviada com sucesso. 🍿');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
